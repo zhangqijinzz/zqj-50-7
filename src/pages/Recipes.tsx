@@ -4,6 +4,7 @@ import { useStore, getIngredientById } from '@/store/useStore';
 import { Link } from 'react-router-dom';
 import { Clock, ChefHat, X, ChevronDown, ChevronUp, Filter, Sparkles, UtensilsCrossed, AlertCircle, Carrot } from 'lucide-react';
 import type { MatchedRecipe, FilterKey } from '@/types';
+import { RecipeShare, ShareButton } from '@/components/RecipeShare';
 
 const FILTERS: { key: FilterKey; label: string; emoji: string }[] = [
   { key: 'onePot', label: '一锅优先', emoji: '🍲' },
@@ -171,6 +172,7 @@ function RecipeCard({
   expanded: boolean;
   onToggle: () => void;
 }) {
+  const [shareOpen, setShareOpen] = useState(false);
   const { matchPercentage, tags, cookTimeMinutes, potCount, coverEmoji, name, description, requiredIngredients, matchedIngredients, missingIngredients, steps } = recipe;
 
   const matchColor =
@@ -363,10 +365,20 @@ function RecipeCard({
                     })}
                   </div>
                 </div>
+
+                <div className="flex gap-2">
+                  <ShareButton onClick={() => setShareOpen(true)} />
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
+
+        <RecipeShare
+          recipe={recipe}
+          open={shareOpen}
+          onClose={() => setShareOpen(false)}
+        />
       </div>
     </motion.div>
   );
